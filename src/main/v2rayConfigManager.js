@@ -70,16 +70,24 @@ class V2rayConfigManager {
       .map(a => a.exe.toLowerCase().trim())
       .filter(Boolean);
 
-    // Clean domains (strip protocol, slashes, and remove any geosite:ir)
+    // Clean and normalize domains for Xray-core routing syntax:
+    // Xray does NOT support "*.example.com" glob syntax; it uses "domain:example.com" for subdomain matching.
+    const XRAY_PREFIX_RE = /^(domain|full|regexp|keyword|geosite|ext):/i;
     let activeDomains = [...state.bypassedDomains]
       .map(d => d.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase())
-      .filter(d => Boolean(d) && d !== 'geosite:ir');
+      .filter(d => Boolean(d) && d !== 'geosite:ir')
+      .map(d => {
+        if (XRAY_PREFIX_RE.test(d)) return d;
+        const stripped = d.replace(/^(\*\.|\.)+/, '');
+        return stripped ? `domain:${stripped}` : '';
+      })
+      .filter(Boolean);
 
     if (state.domesticListsEnabled) {
-      if (!activeDomains.includes('domain:ir')) {
-        activeDomains.unshift('domain:ir');
-      }
+      activeDomains.unshift('domain:ir');
     }
+
+    activeDomains = [...new Set(activeDomains)];
 
     const results = {
       dbUpdated: false,
