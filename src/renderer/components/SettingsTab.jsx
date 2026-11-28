@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Folder, RefreshCw, CheckCircle, AlertTriangle, ExternalLink, Power, Download, Upload, Info, HardDrive, Shield } from 'lucide-react';
+import { Folder, RefreshCw, ExternalLink, Download, Upload, Info, HardDrive, Shield } from 'lucide-react';
 import Switch from './common/Switch';
+import Button from './common/Button';
 
 export default function SettingsTab({
   v2rayInfo,
@@ -55,10 +56,10 @@ export default function SettingsTab({
   };
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto p-6 gap-5">
+    <div className="flex flex-col h-full overflow-y-auto p-5 gap-4">
       {/* Status Overview Card */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-2xl bg-[#121215] border border-white/[0.06] space-y-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="p-4 rounded-xl bg-[#121215] border border-white/[0.07] space-y-1.5">
           <div className="text-[11px] text-zinc-500 font-medium">وضعیت v2rayN</div>
           <div className="text-xs font-bold text-white flex items-center gap-1.5">
             <span className={`w-2 h-2 rounded-full ${v2rayInfo?.isRunning ? 'bg-emerald-500' : 'bg-amber-500'}`} />
@@ -66,7 +67,7 @@ export default function SettingsTab({
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#121215] border border-white/[0.06] space-y-1">
+        <div className="p-4 rounded-xl bg-[#121215] border border-white/[0.07] space-y-1.5">
           <div className="text-[11px] text-zinc-500 font-medium">پایگاه داده قوانین</div>
           <div className="text-xs font-bold text-white font-mono flex items-center gap-1.5 truncate">
             <HardDrive className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
@@ -74,7 +75,7 @@ export default function SettingsTab({
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#121215] border border-white/[0.06] space-y-1">
+        <div className="p-4 rounded-xl bg-[#121215] border border-white/[0.07] space-y-1.5">
           <div className="text-[11px] text-zinc-500 font-medium">کانفیگ هسته</div>
           <div className="text-xs font-bold text-white font-mono flex items-center gap-1.5 truncate">
             <Folder className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
@@ -82,7 +83,7 @@ export default function SettingsTab({
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#121215] border border-white/[0.06] space-y-1">
+        <div className="p-4 rounded-xl bg-[#121215] border border-white/[0.07] space-y-1.5">
           <div className="text-[11px] text-zinc-500 font-medium">پردازه Xray Core</div>
           <div className="text-xs font-bold text-white flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -92,7 +93,7 @@ export default function SettingsTab({
       </div>
 
       {/* Guide Info Box */}
-      <div className="p-4 rounded-2xl bg-indigo-950/20 border border-indigo-500/20 text-xs text-indigo-300 leading-relaxed flex items-start gap-3">
+      <div className="p-4 rounded-xl bg-indigo-950/20 border border-indigo-500/20 text-xs text-indigo-300 leading-relaxed flex items-start gap-3">
         <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
         <div>
           <strong className="text-white block mb-0.5">نحوه اعمال و همگام‌سازی در v2rayN:</strong>
@@ -103,45 +104,39 @@ export default function SettingsTab({
       {/* System Settings & Backup Card */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Startup Toggle */}
-        <div className="p-4 rounded-2xl bg-[#121215] border border-white/[0.06] flex items-center justify-between">
-          <div>
+        <div className="p-4 rounded-xl bg-[#121215] border border-white/[0.07] flex items-center justify-between gap-4">
+          <div className="min-w-0">
             <h4 className="text-xs font-bold text-white">اجرا در استارت‌آپ ویندوز (Startup)</h4>
-            <p className="text-[11px] text-zinc-400 mt-0.5 max-w-xs">
-              بالا آمدن خودکار برنامه در نوار وظیفه (System Tray) هنگام روشن شدن سیستم
+            <p className="text-[11px] text-zinc-400 mt-0.5">
+              بالا آمدن خودکار برنامه در نوار وظیفه هنگام روشن شدن سیستم
             </p>
           </div>
           <Switch checked={openAtLogin} onChange={handleToggleStartup} />
         </div>
 
         {/* Backup & Restore */}
-        <div className="p-4 rounded-2xl bg-[#121215] border border-white/[0.06] flex items-center justify-between">
-          <div>
+        <div className="p-4 rounded-xl bg-[#121215] border border-white/[0.07] flex items-center justify-between gap-4">
+          <div className="min-w-0">
             <h4 className="text-xs font-bold text-white">پشتیبان‌گیری از تنظیمات (Backup)</h4>
-            <p className="text-[11px] text-zinc-400 mt-0.5 max-w-xs">
-              ذخیره و بازیابی تمام لیست‌های استثنای شخصی در فایل JSON
+            <p className="text-[11px] text-zinc-400 mt-0.5">
+              ذخیره و بازیابی لیست‌های استثنای شخصی در فایل JSON
             </p>
           </div>
-          <div className="flex gap-2">
-            <button
-              onClick={onExport}
-              className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/[0.08] text-zinc-300 text-xs flex items-center gap-1.5 font-medium transition"
-            >
+          <div className="flex items-center gap-2 shrink-0">
+            <Button variant="secondary" size="sm" onClick={onExport}>
               <Download className="w-3.5 h-3.5 text-zinc-400" />
               <span>خروجی</span>
-            </button>
-            <button
-              onClick={onImport}
-              className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/[0.08] text-zinc-300 text-xs flex items-center gap-1.5 font-medium transition"
-            >
+            </Button>
+            <Button variant="secondary" size="sm" onClick={onImport}>
               <Upload className="w-3.5 h-3.5 text-zinc-400" />
               <span>بازیابی</span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>
 
       {/* Path configuration Card */}
-      <div className="p-5 rounded-2xl bg-[#121215] border border-white/[0.06] space-y-4">
+      <div className="p-5 rounded-xl bg-[#121215] border border-white/[0.07] space-y-4">
         <div>
           <h4 className="text-xs font-bold text-white">مسیر نصب نرم‌افزار v2rayN</h4>
           <p className="text-[11px] text-zinc-400 mt-0.5">
@@ -150,36 +145,39 @@ export default function SettingsTab({
         </div>
 
         <form onSubmit={handleSavePath} className="space-y-3">
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
             <input
               type="text"
               value={manualPath}
               onChange={(e) => setManualPath(e.target.value)}
               placeholder="مثال: C:\Users\YourUser\Downloads\v2rayN"
-              className="flex-1 bg-zinc-900 border border-white/[0.08] rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 font-mono text-left"
+              className="flex-1 h-9 bg-[#16161a] border border-white/[0.09] rounded-lg px-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500/70 focus:ring-2 focus:ring-indigo-500/15 font-mono text-left"
               dir="ltr"
             />
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="md"
               onClick={onRefreshDetection}
-              className="px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-white/[0.08] rounded-xl text-xs flex items-center gap-1.5 transition font-medium"
               title="شناسایی خودکار"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>تشخیص</span>
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
+              variant="primary"
+              size="md"
               disabled={isSaving}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow-sm"
+              className="min-w-[84px]"
             >
-              {isSaving ? 'در حال ذخیره...' : 'ذخیره'}
-            </button>
+              {isSaving ? 'ذخیره...' : 'ذخیره'}
+            </Button>
           </div>
 
           {message && (
             <div
-              className={`text-xs p-3 rounded-xl border ${
+              className={`text-xs p-3 rounded-lg border ${
                 message.type === 'success'
                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                   : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
@@ -190,15 +188,17 @@ export default function SettingsTab({
           )}
         </form>
 
-        <div className="pt-2 border-t border-white/[0.04] flex items-center justify-between">
-          <button
+        <div className="pt-3 border-t border-white/[0.05] flex items-center justify-between">
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={handleLaunchV2rayN}
-            className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 transition font-medium"
+            className="text-indigo-400 hover:text-indigo-300 px-2"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>اجرای نرم‌افزار v2rayN از این مسیر</span>
-          </button>
+          </Button>
         </div>
       </div>
     </div>
